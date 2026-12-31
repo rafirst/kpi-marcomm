@@ -226,4 +226,5 @@ php artisan test
 
 Tes memakai database sementara di memori, jadi data asli Anda tidak tersentuh.
 #   d a s h b o a r d - m a r c o m m  
+ #   k p i - m a r c o m m  
  
