@@ -29,22 +29,24 @@
 <div class="legend">@foreach ($staff as $s)<span><i style="background:{{ $s->color }}"></i>{{ $s->name }}</span>@endforeach<span><i style="background:#C8001A"></i>Tanggal merah</span></div>
 @endif
 
-<div class="cal">
-    @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $i => $h)<div class="dh {{ $i === 6 ? 'red' : '' }}">{{ $h }}</div>@endforeach
-    @foreach ($days as $d)
-        <div class="d {{ $d['in'] ? '' : 'out' }} {{ $d['red'] ? 'red' : '' }} {{ $d['today'] ? 'today' : '' }}">
-            <span class="n">{{ $d['date']->day }}</span>
-            @foreach ($d['items'] as $it)
-                @if (!empty($it['url']))
-                    <a class="ev {{ !empty($it['done']) ? 'done' : '' }}" href="{{ $it['url'] }}" style="border-color:{{ $it['c'] }}" title="{{ $it['t'] }}">{{ $it['t'] }}</a>
-                @else
-                    <span class="ev {{ !empty($it['holiday']) ? 'hol' : '' }} {{ !empty($it['done']) ? 'done' : '' }}" style="border-color:{{ $it['c'] }}" title="{{ $it['t'] }}">{{ $it['t'] }}
-                        @if (!empty($it['canDelete']))<form method="POST" action="{{ route('calendar.destroy', $it['event']) }}" class="inline-form" onsubmit="return confirm('Hapus kegiatan ini?')">@csrf @method('DELETE')<button type="submit" class="btn link" style="font-size:11px" aria-label="Hapus kegiatan">✕</button></form>@endif
-                    </span>
-                @endif
-            @endforeach
-        </div>
-    @endforeach
+<div class="calendar-wrap" role="region" aria-label="Kalender kerja bulanan" tabindex="0">
+    <div class="cal">
+        @foreach (['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as $i => $h)<div class="dh {{ $i === 6 ? 'red' : '' }}">{{ $h }}</div>@endforeach
+        @foreach ($days as $d)
+            <div class="d {{ $d['in'] ? '' : 'out' }} {{ $d['red'] ? 'red' : '' }} {{ $d['today'] ? 'today' : '' }}">
+                <span class="n">{{ $d['date']->day }}</span>
+                @foreach ($d['items'] as $it)
+                    @if (!empty($it['url']))
+                        <a class="ev {{ !empty($it['done']) ? 'done' : '' }}" href="{{ $it['url'] }}" style="border-color:{{ $it['c'] }}" title="{{ $it['t'] }}">{{ $it['t'] }}</a>
+                    @else
+                        <span class="ev {{ !empty($it['holiday']) ? 'hol' : '' }} {{ !empty($it['done']) ? 'done' : '' }}" style="border-color:{{ $it['c'] }}" title="{{ $it['t'] }}">{{ $it['t'] }}
+                            @if (!empty($it['canDelete']))<form method="POST" action="{{ route('calendar.destroy', $it['event']) }}" class="inline-form" onsubmit="return confirm('Hapus kegiatan ini?')">@csrf @method('DELETE')<button type="submit" class="btn link" style="font-size:11px" aria-label="Hapus kegiatan">✕</button></form>@endif
+                        </span>
+                    @endif
+                @endforeach
+            </div>
+        @endforeach
+    </div>
 </div>
 
 <form method="POST" action="{{ route('calendar.store') }}" class="card form-row" style="align-items:end">
